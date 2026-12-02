@@ -55,3 +55,9 @@ dotnet publish src/Cli -c Release -r win-x64 --self-contained false -f net10.0
 3. **Коректна кількість:** Кількість товару (`quantity`) у рядку має бути строго більшою за нуль (`> 0`) (`ArgumentOutOfRangeException`).
 4. **Захист від підтвердження порожнього замовлення:** Неможливо підтвердити замовлення, яке не містить жодного рядка (`InvalidOperationException`).
 5. **Незмінність підтвердженого замовлення:** Після підтвердження замовлення (`IsConfirmed = true`) заборонено додавати нові рядки позицій або підтверджувати його повторно (`InvalidOperationException`).
+## Лабораторна робота 7: LINQ-звіти
+
+- Звіти в `Core/Reports/ReportService.cs`: `ExpensiveOrders` (Where, OrderByDescending, Select), `TopCustomers` (GroupBy, Select, OrderByDescending, ThenBy, Take), `ByStatus` (GroupBy, Select), `Totals` (Sum, Average, Max).
+- DTO: `OrderSummary`, `CustomerTotal`, `GroupSummary`. Звіти приймають `IEnumerable<Order>` і повертають `IReadOnlyList<DTO>`.
+- Запуск: `dotnet run --project src/Cli -- report-top | report-expensive | report-groups | report-sum | demo-lazy`
+- Відкладене виконання: запит `source.Where(...)` лише описується і виконується тоді, коли його перебирають (`Count()`, `ToList()`, `foreach`). Тому перший `query.Count()` дав 7, а після `source.Add` другий виклик знову пройшов по списку й дав 8. `ToList()` зафіксував результат: після `source.Clear()` у знімку лишилось 8, бо `snapshot.Count` це властивість готового списку.
